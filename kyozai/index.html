@@ -70,15 +70,18 @@
     .clear.show { display: inline-block; }
     .hint { font-size: 13px; color: var(--sub); margin: 8px 0 0; }
 
-    .cats { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
-    .cats::-webkit-scrollbar { display: none; }
+    .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .cat {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 54px; padding: 8px 10px 8px 12px;
+      border: 0; border-radius: 10px; background: var(--cbg); color: var(--cfg); cursor: pointer; text-align: left;
+      font-size: 13px; letter-spacing: 0; font-weight: 700; line-height: 1.35;
+    }
+    .cat .n { flex: none; min-width: 30px; padding: 1px 8px; border-radius: 99px; background: #fff; color: var(--cfg); font-size: 13px; text-align: center; }
+    .cat[aria-pressed="true"] { background: var(--cfg); color: #fff; }
+    .cat:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--cfg); }
       flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px;
       border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--sub);
     }
-    .cat .n { font-size: 12px; font-weight: 700; font-family: var(--sans); color: var(--sub); }
-    .cat[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-    .dot { width: 9px; height: 9px; border-radius: 2px; flex: none; display: inline-block; }
     .notice { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--red); background: #fbefe9; color: #7a2a14; font-size: 14px; }
 
     details.note { margin-top: 18px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -97,43 +100,58 @@
     .block-title h2 { font-family: var(--serif); font-size: 22px; letter-spacing: .06em; }
     .block-title .count { font-size: 14px; color: var(--sub); }
     .block-sub { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
-    .picks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; }
-    .picks li { border-bottom: 1px solid var(--rule); }
-    .pick { display: grid; grid-template-columns: 40px 1fr; align-items: start; gap: 2px 8px; padding: 14px 0; text-decoration: none; color: var(--ink); min-height: 64px; }
-    .pick .num { font-family: var(--serif); font-size: 22px; color: var(--red); line-height: 1; padding-top: 3px; grid-row: 1 / span 2; }
-    .pick .t { font-weight: 700; font-size: 16px; line-height: 1.5; }
-    .pick .k { display: block; font-size: 13px; color: var(--sub); font-weight: 400; }
-    .pick .go { grid-column: 2; font-size: 14px; font-weight: 700; color: var(--green); }
-    .pick:hover .t { text-decoration: underline; text-underline-offset: 3px; }
-
     #pick-sec { margin-top: 36px; }
+    .picks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pick {
+      display: flex; flex-direction: column; gap: 4px; height: 100%; min-height: 138px; padding: 14px 14px 12px;
+      border-radius: 12px; background: var(--cbg); color: var(--ink); text-decoration: none;
+    }
+    .pick .num { font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--cfg); }
+    .pick .k { font-size: 12px; font-weight: 700; color: var(--cfg); margin-top: 6px; }
+    .pick .t { font-weight: 700; font-size: 15px; line-height: 1.45; }
+    .pick .go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--cfg); }
+    .pick:hover { box-shadow: inset 0 0 0 2px var(--cfg); }
+
     /* 一覧 */
-    .list { margin-top: 36px; }
-    .items { list-style: none; margin: 0; padding: 0; }
-    .item { padding: 22px 0 20px; border-bottom: 1px solid var(--rule); }
-    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 13px; color: var(--sub); }
-    .meta .c { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 700; }
-    .meta .new { color: var(--red); font-weight: 700; letter-spacing: .1em; }
-    .item h3 { font-family: var(--serif); font-size: 21px; letter-spacing: .03em; margin-top: 6px; }
-    .desc { margin: 6px 0 0; font-size: 15px; color: var(--sub); line-height: 1.8; }
-    .how { margin: 10px 0 0; font-size: 14px; color: var(--ink); padding-left: 12px; border-left: 2px solid var(--rule); }
-    .how b { font-weight: 700; }
-    .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 14px; }
+    .list { margin-top: 40px; }
+    .items { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .item {
+      display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--cfg);
+      border-radius: 12px; padding: 14px 16px 12px;
+    }
+    .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; line-height: 1.7; }
+    .tag.c { background: var(--cbg); color: var(--cfg); }
+    .tag.a { background: #f1eee6; color: var(--ink); }
+    .tag.a i { font-style: normal; }
+    .tag.new { background: var(--red); color: #fff; letter-spacing: .08em; }
+    .item h3 { font-family: var(--serif); font-size: 20px; letter-spacing: .03em; margin-top: 8px; }
+    .hito { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--cfg); }
+    .desc { margin: 4px 0 0; font-size: 14px; color: var(--sub); line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .acts { margin-top: auto; padding-top: 12px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px;
-      background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; border: 0; border-radius: 4px; cursor: pointer;
+      background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; border: 0; border-radius: 8px; cursor: pointer;
     }
-    .btn:hover { background: var(--green); }
+    .item .btn { width: 100%; background: var(--cfg); }
+    .btn:hover { filter: brightness(.9); }
     .btn .arr { font-family: var(--sans); }
-    .tlink { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .subacts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .date { font-size: 12px; color: var(--sub); }
+    .tlink { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+    .tlink:hover { text-decoration-color: currentColor; }
     .fallback { margin-top: 10px; }
     .fallback label { display: block; font-size: 13px; color: var(--sub); }
     .fallback input { width: 100%; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rule); background: #fff; border-radius: 4px; }
     .more { margin-top: 20px; text-align: center; }
     .more .btn { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-    .more .btn:hover { background: var(--ink); color: #fff; }
-    .empty { padding: 32px 0; text-align: center; border-bottom: 1px solid var(--rule); }
+    .more .btn:hover { background: var(--ink); color: #fff; filter: none; }
+    .empty { padding: 32px 16px; text-align: center; background: #fff; border-radius: 12px; border: 1px solid var(--rule); margin-top: 16px; }
     .empty p { margin: 0 0 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--sub); }
+    .legend b { color: var(--ink); }
+    @media (min-width: 640px) { .items { grid-template-columns: 1fr 1fr; } .picks { grid-template-columns: repeat(4, 1fr); } }
 
     /* 下のお知らせ */
     .aside-blocks { margin-top: 44px; display: grid; gap: 0; }
@@ -170,17 +188,9 @@
       .side::-webkit-scrollbar { display: none; }
       .masthead h1 { font-size: 36px; white-space: nowrap; }
       .masthead { padding-top: 48px; }
-      .cats { flex-direction: column; gap: 0; overflow: visible; margin-top: 18px; border-top: 1px solid var(--rule); }
-      .cat { justify-content: space-between; width: 100%; min-height: 46px; border-bottom: 1px solid var(--rule); padding: 0 4px; }
-      .cat .lbl { display: inline-flex; align-items: center; gap: 10px; }
-      .cat[aria-pressed="true"] { border-bottom-color: var(--rule); background: var(--green-soft); }
       .main-col { padding-top: 56px; }
-      .picks { grid-template-columns: 1fr 1fr; column-gap: 32px; }
-      .item { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 0 32px; align-items: start; padding: 26px 0; }
-      .item .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: stretch; margin-top: 26px; gap: 4px; }
-      .item .acts .btn { width: 100%; }
-      .item .acts .tlink { justify-content: center; }
-      .item .fallback { grid-column: 1 / -1; }
+      .cats { grid-template-columns: 1fr; gap: 6px; }
+      .cat { min-height: 48px; font-size: 14px; }
       .aside-blocks { grid-template-columns: 1fr 1fr; column-gap: 32px; }
       .aside-blocks details.note { border-top: 1px solid var(--rule); }
       .letter { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: center; padding: 28px 32px; }
@@ -247,6 +257,11 @@
 
         <section class="list" aria-labelledby="list-h">
           <div class="block-title"><h2 id="list-h">教材一覧</h2><span class="count" id="count" aria-live="polite"></span></div>
+          <ul class="legend" aria-label="開き方のしるし">
+            <li><b>▶ すぐ使える</b>：開けばそのまま使える</li>
+            <li><b>＋ コピーして使う</b>：自分のGoogleドライブにコピー</li>
+            <li><b>↓ ダウンロード</b>：ファイルを保存</li>
+          </ul>
           <div id="list"></div>
           <div class="more" id="more-wrap" hidden><button class="btn" id="more" type="button"></button></div>
         </section>
@@ -316,10 +331,10 @@
     const KIND_FILTER_MIN = 21; // 教材がこの数以上で「開き方」の絞り込みを出す
 
     const CATEGORIES = [
-      { name: "授業・子ども向け", color: "#2f7d6b" },
-      { name: "所見・成績処理", color: "#c0602a" },
-      { name: "業務時短・ICT", color: "#3b5ba5" },
-      { name: "AI活用", color: "#7a4fa0" }
+      { name: "授業・子ども向け", color: "#1f7a52", bg: "#dff1e6" },
+      { name: "所見・成績処理", color: "#b4501b", bg: "#fbe6d6" },
+      { name: "業務時短・ICT", color: "#2f5bb0", bg: "#e1e9f8" },
+      { name: "AI活用", color: "#74459e", bg: "#efe5f7" }
     ];
 
     // 開き方（URLを先に見て、次に種別を見る）
@@ -574,28 +589,33 @@
 
     // ---------- 表示 ----------
     const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    const catColor = n => (CATEGORIES.find(c => c.name === n) || { color: "#6b7280" }).color;
+    const catOf = n => CATEGORIES.find(c => c.name === n) || { color: "#4b5563", bg: "#ebe7dd" };
+    const catVars = n => n === "すべて" ? "--cfg:#1f2a33;--cbg:#e6e1d5" : `--cfg:${catOf(n).color};--cbg:${catOf(n).bg}`;
+    const ACT_MARK = { app: "▶", copy: "＋", download: "↓", onedrive: "↓", pdf: "▤", open: "↗" };
     const fmtDate = d => (d || "").replace(/[-\/]/g, ".");
     const typeText = item => { const a = ACTIONS[item.action]; return item.type && item.type !== a.label && !(item.action === "copy" && item.type === "Excel") ? item.type : ""; };
 
     function itemHtml(item) {
       const act = ACTIONS[item.action], copied = state.copiedId === item.id, tt = typeText(item);
       return `
-        <li class="item">
-          <div class="meta">
-            <span class="c"><i class="dot" style="background:${catColor(item.category)}" aria-hidden="true"></i>${esc(item.category)}</span>
-            <span>${esc(act.label)}${tt ? "（" + esc(tt) + "）" : ""}</span>
-            ${item.date ? `<span>${esc(fmtDate(item.date))}</span>` : ""}
-            ${isNew(item.date) ? `<span class="new">新着</span>` : ""}
+        <li class="item" style="${catVars(item.category)}">
+          <div class="tags">
+            <span class="tag c">${esc(item.category)}</span>
+            <span class="tag a" title="${esc(act.note)}"><i aria-hidden="true">${ACT_MARK[item.action]}</i>${esc(act.label)}</span>
+            ${isNew(item.date) ? `<span class="tag new">NEW</span>` : ""}
           </div>
           <h3>${esc(item.title)}</h3>
-          ${item.hitokoto ? `<p class="desc" style="color:var(--green);font-weight:700">${esc(item.hitokoto)}</p>` : ""}
+          ${item.hitokoto ? `<p class="hito">${esc(item.hitokoto)}</p>` : ""}
           ${item.body ? `<p class="desc">${esc(item.body)}</p>` : ""}
-          <p class="how">${esc(act.note)}</p>
           <div class="acts">
-            <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(act.btn)}<span class="arr" aria-hidden="true">→</span><span class="sr-only">：${esc(item.title)}（新しいタブで開きます）</span></a>
-            ${/^https?:/.test(item.instagramUrl) ? `<a class="tlink" href="${esc(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">解説の投稿を見る<span class="sr-only">（Instagram・新しいタブで開きます）</span></a>` : ""}
-            <button class="tlink" type="button" data-copy="${esc(item.id)}">${copied ? "コピーしました" : "リンクをコピー"}</button>
+            <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(act.btn)}<span class="arr" aria-hidden="true">→</span><span class="sr-only">：${esc(item.title)}（${esc(act.note)}新しいタブで開きます）</span></a>
+            <div class="subacts">
+              <div class="links">
+                ${/^https?:/.test(item.instagramUrl) ? `<a class="tlink" href="${esc(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">解説の投稿<span class="sr-only">（Instagram・新しいタブで開きます）</span></a>` : ""}
+                <button class="tlink" type="button" data-copy="${esc(item.id)}">${copied ? "コピーしました" : "リンクをコピー"}</button>
+              </div>
+              ${item.date ? `<span class="date">${esc(fmtDate(item.date))}${tt ? "・" + esc(tt) : ""}</span>` : ""}
+            </div>
           </div>
           <div class="fallback" id="fb-${esc(item.id)}" hidden>
             <label for="fbi-${esc(item.id)}">このリンクを長押ししてコピーしてください</label>
@@ -608,10 +628,11 @@
       const act = ACTIONS[item.action];
       return `
         <li>
-          <a class="pick" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+          <a class="pick" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" style="${catVars(item.category)}">
             <span class="num" aria-hidden="true">${String(n).padStart(2, "0")}</span>
-            <span class="t">${esc(item.title)}<span class="k">${esc(item.category)}・${esc(act.label)}</span></span>
-            <span class="go">${esc(act.btn)} →</span>
+            <span class="k">${esc(item.category)}</span>
+            <span class="t">${esc(item.title)}</span>
+            <span class="go">${ACT_MARK[item.action]} ${esc(act.btn)}</span>
             <span class="sr-only">（新しいタブで開きます）</span>
           </a>
         </li>`;
@@ -632,13 +653,12 @@
       if (!names.includes(state.cat)) state.cat = "すべて";
       document.getElementById("chips").innerHTML = names.map(n => {
         const cnt = n === "すべて" ? base.length : base.filter(i => i.category === n).length;
-        const dot = n === "すべて" ? "" : `<i class="dot" style="background:${catColor(n)}" aria-hidden="true"></i>`;
-        return `<button class="cat" type="button" data-cat="${esc(n)}" aria-pressed="${state.cat === n}"><span class="lbl">${dot}${esc(n)}</span><span class="n">${cnt}</span></button>`;
+        return `<button class="cat" type="button" data-cat="${esc(n)}" aria-pressed="${state.cat === n}" style="${catVars(n)}"><span class="lbl">${n === "すべて" ? "すべての教材" : esc(n)}</span><span class="n">${cnt}</span></button>`;
       }).join("");
       const kindWrap = document.getElementById("kind-chips");
       if (state.items.length >= KIND_FILTER_MIN) {
         kindWrap.hidden = false;
-        kindWrap.innerHTML = KIND_CHIPS.map(([n]) => `<button class="cat" type="button" data-kind="${esc(n)}" aria-pressed="${state.kind === n}"><span class="lbl">${esc(n)}</span></button>`).join("");
+        kindWrap.innerHTML = KIND_CHIPS.map(([n]) => `<button class="cat" type="button" data-kind="${esc(n)}" aria-pressed="${state.kind === n}" style="${catVars("すべて")}"><span class="lbl">${esc(n)}</span></button>`).join("");
       } else { kindWrap.hidden = true; state.kind = "すべて"; }
     }
 
