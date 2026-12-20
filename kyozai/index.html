@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>りょうパパ教材室｜ICTで定時退勤する小学校の先生の配布ページ</title>
+  <meta name="description" content="ICTで定時退勤する小学校の先生・りょうパパ（@ryo_papa.ict）が、授業や校務にすぐ使えるICT教材・時短ツールを無料で配布しています。">
+  <meta name="theme-color" content="#0e9aa7">
+  <link rel="icon" href="icon.jpg">
+  <link rel="apple-touch-icon" href="icon.jpg">
+  <link rel="canonical" href="https://ryo-pages.github.io/kyozai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="りょうパパ教材室">
+  <meta property="og:title" content="りょうパパ教材室｜ICTで定時退勤する小学校の先生の配布ページ">
+  <meta property="og:description" content="ICTで定時退勤する小学校の先生・りょうパパ（@ryo_papa.ict）が、授業や校務にすぐ使えるICT教材・時短ツールを無料で配布しています。">
+  <meta property="og:url" content="https://ryo-pages.github.io/kyozai/">
+  <meta property="og:image" content="https://ryo-pages.github.io/kyozai/icon.jpg">
+  <meta name="twitter:card" content="summary">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --aqua-soft: #c9f5f6;
+      --aqua-tint: #eefbfc;
+      --aqua-accent: #0e9aa7;
+      --aqua-dark: #0b7a85;
+      --warm-bg: #fffdf9;
+      --warm-card: #ffffff;
+      --warm-border: #e7eef0;
+      --warm-text: #2c3a47;
+      --warm-muted: #5c6b77;
+      --coral-soft: #fff2e8;
+      --coral-accent: #ea6a2c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--warm-bg);
+      color: var(--warm-text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    .hero-bg {
+      background: linear-gradient(180deg, #e2f9fa 0%, #f4fdfd 65%, #fffdf9 100%);
+    }
+
+    .soft-shadow {
+      box-shadow: 0 6px 24px rgba(14, 154, 167, 0.08), 0 1px 3px rgba(44, 58, 71, 0.04);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(14, 154, 167, 0.12), 0 2px 6px rgba(44, 58, 71, 0.05);
+      border-color: #bfecef;
+    }
+
+    .toggle-btn {
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      background-color: var(--aqua-accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(14, 154, 167, 0.28);
+    }
+
+    .cat-pill {
+      transition: all 0.16s ease;
+    }
+
+    .cat-pill.active {
+      background-color: var(--warm-text);
+      color: #ffffff;
+      border-color: var(--warm-text);
+    }
+
+    .sidebar-cat-btn {
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .sidebar-cat-btn.active {
+      background-color: #e9fafb;
+      border-color: #9de2e7;
+      color: #0b7a85;
+    }
+
+    .toast-enter {
+      animation: toastSlideUp 0.22s ease forwards;
+    }
+
+    @keyframes toastSlideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .instagram-btn {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .instagram-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(221, 42, 123, 0.28);
+      opacity: 0.96;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header / Hero (Wide on PC, Compact on Mobile/Tablet) -->
+  <header class="hero-bg border-b border-[#dff3f4]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 sm:pt-8 sm:pb-7">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 lg:px-8 lg:py-6 soft-shadow border border-[#d6f2f3]">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <!-- Left: Avatar + Title & Intro -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start lg:items-center gap-4 sm:gap-5 text-center sm:text-left">
+            <div class="shrink-0 relative">
+              <div class="w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24 rounded-full p-1 bg-[#c9f5f6] ring-4 ring-white shadow-sm overflow-hidden">
+                <img
+                  src="icon.jpg"
+                  alt="りょうパパのアイコン"
+                  class="w-full h-full object-cover rounded-full"
+                >
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8fafb] text-[#0b7a85] text-xs font-bold tracking-wide mb-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>ICTで定時退勤する小学校の先生</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#23323e] leading-snug">
+                りょうパパ教材室
+              </h1>
+              <p class="mt-1.5 text-sm sm:text-[15px] text-[#536471] leading-relaxed">
+                ＼先生たち、もっと早く帰りましょ／ 授業や校務にすぐ使えるICT教材・時短ツールをまとめて配布しています。
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Quick Actions & Status -->
+          <div class="flex flex-wrap lg:flex-col items-center justify-center sm:justify-start lg:items-end gap-2.5 shrink-0 pt-1 lg:pt-0 lg:pl-6 lg:border-l lg:border-[#e7f4f5]">
+            <a
+              href="https://www.instagram.com/ryo_papa.ict/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="instagram-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs sm:text-sm font-bold shadow-xs"
+            >
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>@ryo_papa.ict</span>
+            </a>
+            <span id="item-count-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f3f8f9] text-[#536471] text-xs font-bold border border-[#e3eef0]">
+              公開中：1件
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: 1-Column on Mobile/Tablet, 2-Column (Main + Sticky Sidebar) on PC -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+
+      <!-- Left / Primary Column: Controls + Materials Grid -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- View Mode Toggle & Search -->
+        <section aria-label="表示切り替えと検索" class="space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Segmented Toggle -->
+            <div class="inline-flex p-1 rounded-2xl bg-[#eef4f5] border border-[#dfeaec] w-full sm:w-auto shrink-0" role="tablist" aria-label="並び替え・表示切り替え">
+              <button
+                id="btn-mode-newest"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="toggle-btn active flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+              >
+                <i data-lucide="clock" class="w-4 h-4"></i>
+                <span>新着順</span>
+              </button>
+              <button
+                id="btn-mode-category"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="toggle-btn flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold text-[#536471] hover:text-[#23323e] cursor-pointer"
+              >
+                <i data-lucide="folder-open" class="w-4 h-4"></i>
+                <span>カテゴリ別</span>
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative flex-1 sm:max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-[#8494a1] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="教材名やキーワードでさがす..."
+                aria-label="教材名やキーワードで検索"
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-[#dfeaec] text-sm text-[#2c3a47] placeholder-[#95a4b0] focus:outline-none focus:ring-2 focus:ring-[#0e9aa7]/30 focus:border-[#0e9aa7] transition-all"
+              >
+            </div>
+          </div>
+
+          <!-- Category Filter Pills (shown in Category mode) -->
+          <div id="category-filter-bar" class="hidden">
+            <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="カテゴリ絞り込み">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Status Banner (Loading / Sync Error) -->
+        <div id="status-banner" class="hidden px-4 py-3 rounded-2xl text-sm flex items-center gap-2.5"></div>
+
+        <!-- Materials List / Grid Container -->
+        <section id="materials-container" aria-label="配布教材一覧">
+          <!-- Cards populated by JS -->
+        </section>
+      </div>
+
+      <!-- Right / Sticky Sidebar on PC (Stacks cleanly below on Mobile/Tablet) -->
+      <aside aria-label="カテゴリとご案内" class="lg:col-span-4 lg:sticky lg:top-6 space-y-5">
+
+        <!-- PC Quick Category Navigation -->
+        <div class="hidden lg:block bg-white rounded-2xl p-5 border border-[#e3eff0] soft-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-[#23323e] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-[#e8fafb] text-[#0b7a85] inline-flex items-center justify-center">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </span>
+              <span>カテゴリからさがす</span>
+            </h2>
+          </div>
+          <div id="sidebar-category-list" class="space-y-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Usage Guidelines Card -->
+        <div class="bg-white rounded-2xl p-5 border border-[#e3eff0] soft-shadow">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-xl bg-[#fff2e8] text-[#ea6a2c] inline-flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+            </span>
+            <h2 class="text-sm sm:text-[15px] font-extrabold text-[#23323e]">ご利用について（ゆるやかなお願い）</h2>
+          </div>
+          <ul class="text-xs sm:text-[13px] text-[#536471] space-y-2 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-[#0e9aa7] font-bold mt-0.5">・</span>
+              <span>ご自身の学級や校内での活用はもちろん、<strong>先生同士でのシェア・再配布もOK</strong>です。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#0e9aa7] font-bold mt-0.5">・</span>
+              <span>広めていただく際に、このサイトやInstagram（<strong class="text-[#2c3a47]">@ryo_papa.ict</strong>）も一緒に紹介してもらえると嬉しいです！</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#ea6a2c] font-bold mt-0.5">・</span>
+              <span>教材の販売などの<strong>商用利用のみNG</strong>とさせていただきます。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Instagram CTA Card -->
+        <div class="bg-gradient-to-br from-[#fff8fb] via-white to-[#f2fcfc] rounded-2xl p-5 border border-[#f2dce7] soft-shadow">
+          <p class="text-sm font-extrabold text-[#23323e]">最新教材・時短ワザはInstagramへ</p>
+          <p class="text-xs text-[#5c6b77] mt-1 leading-relaxed">
+            「こんな教材ほしい！」などのリクエストや感想もInstagramのDMへお気軽にどうぞ。
+          </p>
+          <a
+            href="https://www.instagram.com/ryo_papa.ict/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-btn mt-3.5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-bold shadow-sm"
+          >
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>@ryo_papa.ict を見る</span>
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="mt-6 border-t border-[#e7eef0] bg-[#f7fbfb]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8a99a6]">
+      <span>&copy; りょうパパ教材室</span>
+      <span>ICTで定時退勤する小学校の先生の配布ページ</span>
+    </div>
+  </footer>
+
+  <!-- Embedded App Fullscreen Modal (for #app:... materials) -->
+  <div
+    id="embedded-app-modal"
+    class="hidden fixed inset-0 z-50 bg-[#1a2630]/75 backdrop-blur-xs flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="embedded-app-title"
+  >
+    <div class="bg-white border-b border-[#dfeaec] px-4 sm:px-6 h-14 flex items-center justify-between gap-3 shrink-0 shadow-xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-7 h-7 rounded-lg bg-[#e8fafb] text-[#0b7a85] inline-flex items-center justify-center shrink-0">
+          <i data-lucide="app-window" class="w-4 h-4"></i>
+        </span>
+        <h2 id="embedded-app-title" class="text-sm sm:text-base font-extrabold text-[#23323e] truncate">教材アプリ</h2>
+      </div>
+      <button
+        id="close-embedded-app-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#f1f6f7] hover:bg-[#e3eef0] text-[#2c3a47] text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>教材室にもどる</span>
+      </button>
+    </div>
+    <iframe
+      id="embedded-app-frame"
+      title="内蔵教材アプリ"
+      class="w-full flex-1 bg-white border-0"
+      sandbox="allow-scripts allow-modals allow-downloads allow-forms allow-same-origin"
+    ></iframe>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#23323e] text-white text-sm font-bold shadow-lg flex items-center gap-2 whitespace-nowrap"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5eead4]"></i>
+    <span id="toast-message">URLをコピーしました！</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ★ スプレッドシート連携設定
+    //   教材の追加・変更は、教材管理シート「教材一覧」に書くだけでこのページに反映される。
+    //   （シートは「ファイル > 共有 > ウェブに公開」で、教材一覧をCSVとして公開済み）
+    // =========================================================================
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ69Ce1yHgD_-5aaEaJc-Xv8t7BzzKmyNZjSGecY-NwOTBrTvj8F7_oR2QBhKe0-jd5AzHtBbjKGsgR/pub?gid=0&single=true&output=csv";
+
+    // カテゴリ定義（順番とやさしい配色）
+    const CATEGORIES = [
+      {
+        name: "授業・子ども向け",
+        badgeBg: "#e6f8f9",
+        badgeText: "#0b7a85",
+        badgeBorder: "#bcecef",
+        icon: "gamepad-2"
+      },
+      {
+        name: "所見・成績処理",
+        badgeBg: "#fff3e6",
+        badgeText: "#c2591a",
+        badgeBorder: "#fbd8b4",
+        icon: "file-spreadsheet"
+      },
+      {
+        name: "業務時短・ICT",
+        badgeBg: "#eef2ff",
+        badgeText: "#4338ca",
+        badgeBorder: "#d2dcff",
+        icon: "zap"
+      },
+      {
+        name: "AI活用",
+        badgeBg: "#f5eeff",
+        badgeText: "#7e22ce",
+        badgeBorder: "#e4d1ff",
+        icon: "bot"
+      }
+    ];
+
+    // 内蔵Webアプリ（#app:... 形式でスプレッドシートからも呼び出し可能）
+    // ※ 2026-12-21：席替えメーカーは別サイト（sekigaemaker）で開くため、本体は外して軽くした。
+    //   使うときは { "#app:名前": "<!DOCTYPE html>..." } の形で足し、シートのURLを #app:名前 にする。
+    const EMBEDDED_APPS = {};
+
+    // 初期表示・オフライン時のフォールバックデータ
+    // 2026-12-21 時点の教材管理シート（公開分）と同じ内容
+    const DEFAULT_MATERIALS = [
+      {
+        "id": "item-1",
+        "date": "2026-12-15",
+        "title": "みんなの日本地図ラボ",
+        "category": "授業・子ども向け",
+        "description": "47都道府県の陣取りタイピングバトルやたんけん・クイズ・電子黒板・白地図メーカーが1つになった日本地図学習Webアプリ。小4・5の社会科や家庭学習にもおすすめ！",
+        "url": "https://ryo-pages.github.io/japan-map-lab/",
+        "type": "Webアプリ",
+        "status": "公開",
+        "instagramUrl": ""
+      },
+      {
+        "id": "item-2",
+        "date": "2026-12-04",
+        "title": "九九モン",
+        "category": "授業・子ども向け",
+        "description": "九九を楽しく練習しながらモンスターを進化させられるWeb教材です。九九が苦手な子の練習にもおすすめ！",
+        "url": "https://ryo-pages.github.io/kuku-monster/",
+        "type": "Webアプリ",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DgUdVovzUtA/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        "id": "item-3",
+        "date": "2026-12-04",
+        "title": "席替えメーカー",
+        "category": "業務時短・ICT",
+        "description": "固定席・NGペア・前列優先・ルーレット演出に対応した座席シャッフルWebアプリ。ドラッグ＆ドロップ入れ替えや印刷・CSV保存もできます。",
+        "url": "https://sites.google.com/view/sekigaemaker/full-page-embed",
+        "type": "Webアプリ",
+        "status": "公開",
+        "instagramUrl": ""
+      },
+      {
+        "id": "item-4",
+        "date": "2026-11-23",
+        "title": "総合所見作成支援ツール",
+        "category": "所見・成績処理",
+        "description": "フォームで日々の見取りを貯めておくと、学校の所見ルールを読み込ませたAIが、ルールに沿った所見の下書きを作ってくれる支援ツールです。",
+        "url": "https://docs.google.com/spreadsheets/d/1zQh6RdawpTcn1U1RABYXBslxztKpEb8z535dZY4Vg6M/copy",
+        "type": "スプレッドシート",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DgFHYURTIOS/"
+      },
+      {
+        "id": "item-5",
+        "date": "2026-09-23",
+        "title": "席替えスプレッドシート",
+        "category": "業務時短・ICT",
+        "description": "名簿と簡単な設定を済ませれば、ボタン1つで席のシャッフルができるスプレッドシートです。毎週の席替えもその日のうちに終わります。",
+        "url": "https://docs.google.com/spreadsheets/d/1iyA3aiInlWbYRHg591O4vm7qosX6PCqsed9sc12YT0Q/copy",
+        "type": "スプレッドシート",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/Ddn8HsXTe57/"
+      },
+      {
+        "id": "item-6",
+        "date": "2026-08-29",
+        "title": "学級レク集",
+        "category": "授業・子ども向け",
+        "description": "ダウンロードして印刷するだけですぐに使える、学級レクの資料集です。新学期など準備の時間がない時にも、そのまま使えます。",
+        "url": "https://acrobat.adobe.com/id/urn:aaid:sc:AP:0336d16f-38f9-43d7-950a-4b300cc744b6?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf29ak_vbVW5TnoYM8pnJck386ueg0c482ZbDrJXnt5N6G3h8ExAeDHNPYCpQ_aem_C8GxWMjHB3g7EvGpzFt1MQ&viewer%21megaVerb=group-discover&state=%7B%22ac%22%3A%22adobe.com_acrobatweb_SharedReviewFile_navigation_bar_yolo_login%22%2C%22csrf%22%3A%229543a8af-f907-43d0-8920-ecac494b4a28%22%7D",
+        "type": "PDF・資料",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/p/DcnkLwlE1Eo/"
+      },
+      {
+        "id": "item-7",
+        "date": "2026-08-18",
+        "title": "宿題チェックシート",
+        "category": "業務時短・ICT",
+        "description": "宿題の提出チェックを、子どもたちが教室にいる間に終わらせるためのチェックシートです。スプレッドシートで集計するので、放課後の手集計がなくなります。",
+        "url": "https://docs.google.com/spreadsheets/d/1am4MYfmcFIKbI17dCgbnpsURbrbc4HiQcMPKQzElLIA/copy",
+        "type": "スプレッドシート",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DcLPfvyzX1z/"
+      },
+      {
+        "id": "item-8",
+        "date": "2026-07-20",
+        "title": "行事予定表カレンダー取込プロンプト",
+        "category": "業務時短・ICT",
+        "description": "プリントの年間行事予定表を写真で送るだけで、Googleカレンダーに取り込めるCSVデータを作ってくれる、Geminiへの指示文です。キャプションからコピペして使えます。",
+        "url": "https://docs.google.com/document/d/1K91ndk0GgLd-lgZKOFIlAzIfy1QssYWZvZoa7Rwcrac/copy",
+        "type": "ドキュメント",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DbAkdTqTWed/"
+      },
+      {
+        "id": "item-10",
+        "date": "2026-05-17",
+        "title": "道徳所見フォーム",
+        "category": "所見・成績処理",
+        "description": "ポチポチ選ぶだけで、道徳の所見の文章が出来上がるフォームです。学期末の所見づくりを短時間で終わらせるために作りました。",
+        "url": "https://docs.google.com/forms/d/14aoKy2G0Ad2SBx89aML9XqXUpAp4iK3uVThFONHHr7s/copy",
+        "type": "Googleフォーム",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DYbxj5STWUK/"
+      },
+      {
+        "id": "item-11",
+        "date": "2026-05-04",
+        "title": "自動振り分け評価システム",
+        "category": "所見・成績処理",
+        "description": "子どもから集めたプリントを自動で振り分けて、評価を記録できるシステムです。学期末には、取り貯めた評価の一覧表ができ上がります。",
+        "url": "https://docs.google.com/presentation/d/1ur3jXPporeDiTbtwJKr8jUppiibEUtVvN_KPF1Axc5s/copy",
+        "type": "Excel",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DX6YYZGTO14/"
+      },
+      {
+        "id": "item-12",
+        "date": "2026-03-29",
+        "title": "所見一覧表（スプシ版）",
+        "category": "所見・成績処理",
+        "description": "所見を書き進めるほどバーが進んでいく、モチベーションが上がる所見の一覧表です。名簿と、書くべき所見の設定をするだけで準備が終わります。",
+        "url": "https://docs.google.com/spreadsheets/d/1behkJQcRW4ZHjJffRjAdkJ-V_9sApabeQzTpmx76_d8/copy",
+        "type": "スプレッドシート",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DWdmoWMzk--/"
+      },
+      {
+        "id": "item-13",
+        "date": "2026-03-29",
+        "title": "所見一覧表（Excel版）",
+        "category": "所見・成績処理",
+        "description": "所見を書き進めるほどバーが進んでいく、モチベーションが上がる所見の一覧表です。名簿と、書くべき所見の設定をするだけで準備が終わります。",
+        "url": "https://l.instagram.com/?u=https%3A%2F%2Fdrive.google.com%2Fuc%3Fexport%3Ddownload%26id%3D1avfO2egSkgMgV5GH1ImxYxg6j1waOccC%26fbclid%3DPAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacXKrrfDz4Wmr6jpZJHRRjVpjnn4K_4Aho4nsZIOK5gxkQcCG5h2IdGBrwRGQ_aem_88prrIZri33J84RqiuchLw&e=AUB6FuAWZzoY8igWaM9QEc6JbkeWBfeQJp-7uHrYVqkVRdVaYus0D1H3YzHVeTsrd9rru0Y4ICNf-2cBFR5xu8RqmercfysyHZ1t0UHf-pZb2Fz_yPO_iarHLlnqQcO90mvuKjtBkbiRa_IIVZcquGakK4o4YZ1T_uqcdciJ",
+        "type": "Excel",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DWdmoWMzk--/"
+      },
+      {
+        "id": "item-14",
+        "date": "2025-08-16",
+        "title": "漢字テスト自動生成ファイル",
+        "category": "授業・子ども向け",
+        "description": "ExcelとChatGPTを組み合わせて、漢字テストを自動で生成できるファイルです。毎回のテスト作りにかかる時間を減らせます。",
+        "url": "https://1drv.ms/x/c/7f5d5b4a1369be64/EQNGxXETzaFDqt_60XdFpxEBbHpBnqIO45RB0PWgt4W-JA",
+        "type": "Excel",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DNaPttuSGdK/"
+      }
+    ];
+
+    // アプリ状態
+    const state = {
+      materials: [...DEFAULT_MATERIALS],
+      mode: "newest", // "newest" | "category"
+      selectedCategory: "すべて",
+      searchQuery: "",
+      copiedId: null
+    };
+
+    let toastTimer = null;
+    let copyResetTimer = null;
+
+    // -------------------------------------------------------------------------
+    // RFC-4180 準拠 CSV パーサー（日本語・改行・ダブルクォート対応）
+    // -------------------------------------------------------------------------
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function rowsToMaterials(rows) {
+      if (!rows || rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").trim());
+      const idx = {
+        date: headers.indexOf("公開日"),
+        title: headers.indexOf("タイトル"),
+        category: headers.indexOf("カテゴリ"),
+        description: headers.indexOf("ひとこと説明"),
+        url: headers.indexOf("URL"),
+        type: headers.indexOf("種別"),
+        status: headers.indexOf("公開ステータス"),
+        instagramUrl: headers.indexOf("インスタ投稿URL")
+      };
+
+      const items = [];
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i];
+        const title = idx.title >= 0 ? (cols[idx.title] || "") : "";
+        const url = idx.url >= 0 ? (cols[idx.url] || "") : "";
+        const status = idx.status >= 0 ? (cols[idx.status] || "公開") : "公開";
+
+        if (!title || !url) continue;
+        if (status === "下書き" || status === "非公開") continue;
+
+        items.push({
+          id: "item-" + i,
+          date: idx.date >= 0 ? (cols[idx.date] || "") : "",
+          title,
+          category: idx.category >= 0 ? (cols[idx.category] || "授業・子ども向け") : "授業・子ども向け",
+          description: idx.description >= 0 ? (cols[idx.description] || "") : "",
+          url,
+          type: idx.type >= 0 ? (cols[idx.type] || "URL") : "URL",
+          status,
+          instagramUrl: idx.instagramUrl >= 0 ? (cols[idx.instagramUrl] || "") : ""
+        });
+      }
+      return items;
+    }
+
+    async function loadFromSheetIfConfigured() {
+      if (!SHEET_CSV_URL || !SHEET_CSV_URL.startsWith("https://")) {
+        return;
+      }
+      showBanner("スプレッドシートから最新データを読み込み中...", "loading");
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const parsed = rowsToMaterials(parseCSV(csvText));
+        if (parsed.length > 0) {
+          state.materials = parsed;
+        }
+        hideBanner();
+        render();
+      } catch (err) {
+        console.warn("Spreadsheet load failed, using fallback data:", err);
+        showBanner("最新データの読み込みに失敗したため、保存済みの教材を表示しています。", "warn");
+      }
+    }
+
+    function showBanner(msg, type) {
+      const el = document.getElementById("status-banner");
+      el.classList.remove("hidden", "bg-[#eefbfc]", "text-[#0b7a85]", "border-[#c9f5f6]", "bg-[#fff6ed]", "text-[#b45309]", "border-[#fed7aa]");
+      if (type === "warn") {
+        el.classList.add("bg-[#fff6ed]", "text-[#b45309]", "border", "border-[#fed7aa]");
+      } else {
+        el.classList.add("bg-[#eefbfc]", "text-[#0b7a85]", "border", "border-[#c9f5f6]");
+      }
+      el.textContent = msg;
+    }
+
+    function hideBanner() {
+      const el = document.getElementById("status-banner");
+      el.classList.add("hidden");
+    }
+
+    // -------------------------------------------------------------------------
+    // ユーティリティ
+    // -------------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseDateValue(dateStr) {
+      if (!dateStr) return 0;
+      const normalized = dateStr.replace(/\//g, "-").replace(/\./g, "-");
+      const time = Date.parse(normalized);
+      return Number.isNaN(time) ? 0 : time;
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "";
+      return dateStr.replace(/-/g, ".").replace(/\//g, ".");
+    }
+
+    function isRecentItem(dateStr) {
+      const ts = parseDateValue(dateStr);
+      if (!ts) return false;
+      const diffDays = (Date.now() - ts) / (1000 * 60 * 60 * 24);
+      return diffDays >= -2 && diffDays <= 14;
+    }
+
+    function getCategoryMeta(catName) {
+      return (
+        CATEGORIES.find((c) => c.name === catName) || {
+          name: catName,
+          badgeBg: "#f1f5f9",
+          badgeText: "#475569",
+          badgeBorder: "#cbd5e1",
+          icon: "bookmark"
+        }
+      );
+    }
+
+    function getFilteredMaterials() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.materials
+        .filter((item) => {
+          if (!q) return true;
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.description.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.type.toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => parseDateValue(b.date) - parseDateValue(a.date));
+    }
+
+    function getAllCategoryNames(filteredAll) {
+      // 教材が1件もないカテゴリは出さない（検索中でもボタンが消えないよう、全教材で数える）
+      const names = ["すべて", ...CATEGORIES.map((c) => c.name).filter((n) => state.materials.some((m) => m.category === n))];
+      filteredAll.forEach((item) => {
+        if (item.category && !names.includes(item.category)) {
+          names.push(item.category);
+        }
+      });
+      return names;
+    }
+
+    // -------------------------------------------------------------------------
+    // URLコピー（Googleサイト埋め込みiframe対策フォールバック付き）
+    // -------------------------------------------------------------------------
+    async function copyUrlToClipboard(url, itemId) {
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, url.length);
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        state.copiedId = itemId;
+        render();
+        showToast("URLをコピーしました！");
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          state.copiedId = null;
+          render();
+        }, 2000);
+      } else {
+        const fallbackBox = document.getElementById("fallback-url-" + itemId);
+        if (fallbackBox) {
+          fallbackBox.classList.remove("hidden");
+          const input = fallbackBox.querySelector("input");
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        }
+        showToast("表示されたURLを長押ししてコピーしてください");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.remove("toast-enter");
+      void toast.offsetWidth;
+      toast.classList.add("toast-enter");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    // -------------------------------------------------------------------------
+    // 描画ロジック
+    // -------------------------------------------------------------------------
+    function renderCardHtml(item, isSingleHighlight) {
+      const cat = getCategoryMeta(item.category);
+      const isCopied = state.copiedId === item.id;
+      const showNew = isRecentItem(item.date);
+
+      return `
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-[#e5eff1] soft-shadow card-hover flex flex-col h-full ${
+          isSingleHighlight ? "md:col-span-2" : ""
+        }">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border"
+                style="background-color:${cat.badgeBg}; color:${cat.badgeText}; border-color:${cat.badgeBorder};"
+              >
+                <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+                <span>${escapeHtml(item.category)}</span>
+              </span>
+              ${item.type ? `
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f4f7f8] text-[#5c6b77]">
+                  ${escapeHtml(item.type)}
+                </span>
+              ` : ""}
+              ${showNew ? `
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#fff0e6] text-[#ea6a2c] border border-[#ffd8be]">
+                  NEW
+                </span>
+              ` : ""}
+            </div>
+            ${item.date ? `
+              <time class="text-xs font-medium text-[#8494a1]">${escapeHtml(formatDisplayDate(item.date))}</time>
+            ` : ""}
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#23323e] leading-snug">
+            ${escapeHtml(item.title)}
+          </h3>
+
+          ${item.description ? `
+            <p class="mt-2 text-sm text-[#536471] leading-relaxed flex-1">
+              ${escapeHtml(item.description)}
+            </p>
+          ` : `<div class="flex-1"></div>`}
+
+          <div class="mt-4 pt-4 border-t border-[#f0f5f6] flex items-center gap-2">
+            ${
+              item.url && item.url.startsWith("#app:") && EMBEDDED_APPS[item.url]
+                ? `
+                  <button
+                    type="button"
+                    data-open-app="${escapeHtml(item.url)}"
+                    data-app-title="${escapeHtml(item.title)}"
+                    class="open-app-btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0e9aa7] hover:bg-[#0b7a85] text-white text-sm font-bold transition-colors shadow-xs cursor-pointer"
+                  >
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span>教材を開く</span>
+                  </button>
+                `
+                : `
+                  <a
+                    href="${escapeHtml(item.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0e9aa7] hover:bg-[#0b7a85] text-white text-sm font-bold transition-colors shadow-xs"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>教材を開く</span>
+                  </a>
+                `
+            }
+            ${
+              item.instagramUrl && item.instagramUrl.startsWith("http")
+                ? `
+                  <a
+                    href="${escapeHtml(item.instagramUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#fff5f8] hover:bg-[#ffe8f0] text-[#c13584] border border-[#f8d0e2] text-xs sm:text-sm font-bold transition-colors shrink-0"
+                  >
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>使い方を見る</span>
+                  </a>
+                `
+                : ""
+            }
+            ${
+              item.url && item.url.startsWith("http")
+                ? `
+                  <button
+                    type="button"
+                    data-copy-url="${escapeHtml(item.url)}"
+                    data-item-id="${escapeHtml(item.id)}"
+                    title="URLをコピー"
+                    aria-label="URLをコピー"
+                    class="copy-btn w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+                      isCopied
+                        ? "bg-[#e8faf3] text-[#0f766e] border-[#99f6e4]"
+                        : "bg-[#f8fbfb] hover:bg-[#eef7f8] text-[#536471] hover:text-[#23323e] border-[#d7e7ea]"
+                    }"
+                  >
+                    <i data-lucide="${isCopied ? "check" : "link"}" class="w-4 h-4"></i>
+                  </button>
+                `
+                : ""
+            }
+          </div>
+
+          <div id="fallback-url-${escapeHtml(item.id)}" class="hidden mt-3">
+            <label class="block text-xs font-bold text-[#5c6b77] mb-1">こちらのURLをコピーしてください</label>
+            <input
+              type="text"
+              readonly
+              value="${escapeHtml(item.url)}"
+              class="w-full px-3 py-2 rounded-lg bg-[#f4f7f8] border border-[#d7e7ea] text-xs text-[#2c3a47]"
+            >
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategoryPills(filteredAll) {
+      const bar = document.getElementById("category-filter-bar");
+      const pillsEl = document.getElementById("category-pills");
+      const allCategoryNames = getAllCategoryNames(filteredAll);
+
+      if (state.mode !== "category") {
+        bar.classList.add("hidden");
+      } else {
+        bar.classList.remove("hidden");
+        pillsEl.innerHTML = allCategoryNames
+          .map((catName) => {
+            const count =
+              catName === "すべて"
+                ? filteredAll.length
+                : filteredAll.filter((m) => m.category === catName).length;
+            const isActive = state.selectedCategory === catName;
+            return `
+              <button
+                type="button"
+                data-category="${escapeHtml(catName)}"
+                class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer ${
+                  isActive
+                    ? "active"
+                    : "bg-white text-[#536471] border-[#dfeaec] hover:border-[#0e9aa7] hover:text-[#0b7a85]"
+                }"
+              >
+                <span>${escapeHtml(catName)}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[11px] ${
+                  isActive ? "bg-white/20 text-white" : "bg-[#f1f6f7] text-[#6b7b88]"
+                }">${count}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      // PCサイドバーのカテゴリ一覧も同期更新
+      const sidebarList = document.getElementById("sidebar-category-list");
+      if (sidebarList) {
+        sidebarList.innerHTML = allCategoryNames
+          .map((catName) => {
+            const count =
+              catName === "すべて"
+                ? filteredAll.length
+                : filteredAll.filter((m) => m.category === catName).length;
+            const isActive =
+              (state.mode === "newest" && catName === "すべて") ||
+              (state.mode === "category" && state.selectedCategory === catName);
+            const cat = catName === "すべて" ? { icon: "layout-grid" } : getCategoryMeta(catName);
+
+            return `
+              <button
+                type="button"
+                data-sidebar-category="${escapeHtml(catName)}"
+                class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold border cursor-pointer ${
+                  isActive
+                    ? "active"
+                    : "bg-transparent border-transparent text-[#536471] hover:bg-[#f4fafa] hover:text-[#23323e]"
+                }"
+              >
+                <span class="inline-flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="${cat.icon}" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(catName)}</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${
+                  isActive ? "bg-white text-[#0b7a85]" : "bg-[#f1f6f7] text-[#788896]"
+                }">${count}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function render() {
+      const container = document.getElementById("materials-container");
+      const countBadge = document.getElementById("item-count-badge");
+      const btnNewest = document.getElementById("btn-mode-newest");
+      const btnCategory = document.getElementById("btn-mode-category");
+
+      // トグル見た目更新
+      if (state.mode === "newest") {
+        btnNewest.classList.add("active");
+        btnNewest.classList.remove("text-[#536471]");
+        btnNewest.setAttribute("aria-selected", "true");
+        btnCategory.classList.remove("active");
+        btnCategory.classList.add("text-[#536471]");
+        btnCategory.setAttribute("aria-selected", "false");
+      } else {
+        btnCategory.classList.add("active");
+        btnCategory.classList.remove("text-[#536471]");
+        btnCategory.setAttribute("aria-selected", "true");
+        btnNewest.classList.remove("active");
+        btnNewest.classList.add("text-[#536471]");
+        btnNewest.setAttribute("aria-selected", "false");
+      }
+
+      countBadge.textContent = "公開中：" + state.materials.length + "件";
+
+      const filtered = getFilteredMaterials();
+      renderCategoryPills(filtered);
+
+      // 新着順表示（2件以上でPCは2カラムグリッド）
+      if (state.mode === "newest") {
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center border border-[#e5eff1]">
+              <p class="text-sm font-bold text-[#2c3a47]">条件に合う教材が見つかりませんでした</p>
+              <p class="text-xs text-[#6b7b88] mt-1">別のキーワードで検索してみてください。</p>
+            </div>
+          `;
+        } else {
+          const single = filtered.length === 1;
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              ${filtered.map((item) => renderCardHtml(item, single)).join("")}
+            </div>
+          `;
+        }
+      } else {
+        // カテゴリ別表示
+        const targetCategories =
+          state.selectedCategory === "すべて"
+            ? CATEGORIES.map((c) => c.name)
+                .concat(
+                  filtered
+                    .map((m) => m.category)
+                    .filter((c, i, arr) => c && !CATEGORIES.some((def) => def.name === c) && arr.indexOf(c) === i)
+                )
+                .filter((name) => filtered.some((m) => m.category === name))
+            : [state.selectedCategory];
+
+        const sectionsHtml = targetCategories
+          .map((catName) => {
+            const cat = getCategoryMeta(catName);
+            const items = filtered.filter((m) => m.category === catName);
+            const single = items.length === 1;
+
+            return `
+              <div class="space-y-3">
+                <div class="flex items-center justify-between pt-1">
+                  <h2 class="inline-flex items-center gap-2 text-base font-extrabold text-[#23323e]">
+                    <span
+                      class="w-7 h-7 rounded-xl inline-flex items-center justify-center border"
+                      style="background-color:${cat.badgeBg}; color:${cat.badgeText}; border-color:${cat.badgeBorder};"
+                    >
+                      <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                    </span>
+                    <span>${escapeHtml(catName)}</span>
+                  </h2>
+                  <span class="text-xs font-bold text-[#7c8c99]">${items.length}件</span>
+                </div>
+                ${
+                  items.length > 0
+                    ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">${items.map((item) => renderCardHtml(item, single)).join("")}</div>`
+                    : `
+                      <div class="bg-white/75 rounded-2xl px-5 py-4 border border-dashed border-[#d7e6e8] text-xs sm:text-sm text-[#788896] flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#8ecfd4] shrink-0"></i>
+                        <span>条件に合う教材が見つかりませんでした。別のキーワードで検索してみてください。</span>
+                      </div>
+                    `
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = sectionsHtml
+          ? `<div class="space-y-6">${sectionsHtml}</div>`
+          : `
+            <div class="bg-white rounded-2xl p-8 text-center border border-[#e5eff1]">
+              <p class="text-sm font-bold text-[#2c3a47]">条件に合う教材が見つかりませんでした</p>
+              <p class="text-xs text-[#6b7b88] mt-1">別のキーワードで検索してみてください。</p>
+            </div>
+          `;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // イベント登録
+    // -------------------------------------------------------------------------
+    document.getElementById("btn-mode-newest").addEventListener("click", () => {
+      state.mode = "newest";
+      render();
+    });
+
+    document.getElementById("btn-mode-category").addEventListener("click", () => {
+      state.mode = "category";
+      render();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("category-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-category]");
+      if (!btn) return;
+      state.selectedCategory = btn.getAttribute("data-category");
+      render();
+    });
+
+    document.getElementById("sidebar-category-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-sidebar-category]");
+      if (!btn) return;
+      const cat = btn.getAttribute("data-sidebar-category");
+      if (cat === "すべて") {
+        state.selectedCategory = "すべて";
+        state.mode = "newest";
+      } else {
+        state.selectedCategory = cat;
+        state.mode = "category";
+      }
+      render();
+    });
+
+    function openEmbeddedApp(appKey, title) {
+      const html = EMBEDDED_APPS[appKey];
+      if (!html) return;
+      const modal = document.getElementById("embedded-app-modal");
+      const frame = document.getElementById("embedded-app-frame");
+      const titleEl = document.getElementById("embedded-app-title");
+      titleEl.textContent = title || "教材アプリ";
+      frame.srcdoc = html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closeEmbeddedApp() {
+      const modal = document.getElementById("embedded-app-modal");
+      const frame = document.getElementById("embedded-app-frame");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      frame.srcdoc = "";
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("close-embedded-app-btn").addEventListener("click", closeEmbeddedApp);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("embedded-app-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+          closeEmbeddedApp();
+        }
+      }
+    });
+
+    document.getElementById("materials-container").addEventListener("click", (e) => {
+      const openBtn = e.target.closest("button.open-app-btn");
+      if (openBtn) {
+        const appKey = openBtn.getAttribute("data-open-app");
+        const title = openBtn.getAttribute("data-app-title");
+        openEmbeddedApp(appKey, title);
+        return;
+      }
+
+      const btn = e.target.closest("button.copy-btn");
+      if (!btn) return;
+      const id = btn.getAttribute("data-item-id");
+      const appKey = btn.getAttribute("data-copy-app");
+      if (appKey && EMBEDDED_APPS[appKey]) {
+        copyUrlToClipboard(EMBEDDED_APPS[appKey], id);
+        return;
+      }
+      const url = btn.getAttribute("data-copy-url");
+      if (url) {
+        copyUrlToClipboard(url, id);
+      }
+    });
+
+    // 初期描画 & スプレッドシート読み込み
+    render();
+    loadFromSheetIfConfigured();
+  </script>
+</body>
+</html>
