@@ -133,12 +133,22 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px;
       background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; border: 0; border-radius: 8px; cursor: pointer;
     }
-    .item .btn { width: 100%; background: var(--cfg); }
     .btn:hover { filter: brightness(.9); }
     .btn .arr { font-family: var(--sans); }
-    .subacts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
-    .links { display: flex; flex-wrap: wrap; gap: 0 16px; }
-    .date { font-size: 12px; color: var(--sub); }
+    .row3 { display: flex; gap: 6px; }
+    .sbtn {
+      flex: 1 1 0; min-width: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 56px; padding: 6px 4px; border-radius: 8px; border: 0; cursor: pointer; text-decoration: none;
+      font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: 0; text-align: center;
+    }
+    .sbtn svg { width: 18px; height: 18px; flex: none; }
+    .sbtn .mk { font-size: 15px; line-height: 18px; height: 18px; }
+    .sbtn.main { background: var(--cfg); color: #fff; }
+    .sbtn.ig { background: linear-gradient(45deg, #f9a03a 0%, #e1306c 50%, #833ab4 100%); color: #fff; }
+    .sbtn.cp { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #b9b2a3; }
+    .sbtn.cp.done { box-shadow: inset 0 0 0 1.5px var(--cfg); color: var(--cfg); }
+    .sbtn:hover { filter: brightness(.92); }
+    .date { display: block; margin-top: 8px; font-size: 12px; color: var(--sub); }
     .tlink { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
     .tlink:hover { text-decoration-color: currentColor; }
     .fallback { margin-top: 10px; }
@@ -201,7 +211,7 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol></defs>
+    <defs><symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol></defs>
   </svg>
 
   <div class="page">
@@ -342,7 +352,7 @@
       app:      { label: "すぐ使える",     btn: "ひらく",           note: "ブラウザですぐ使えます。登録は要りません。" },
       copy:     { label: "コピーして使う", btn: "コピーを作る",     note: "Googleにログインして「コピーを作成」を押すと、自分用ができます。" },
       download: { label: "ダウンロード",   btn: "ダウンロード",     note: "ファイルが開く、または端末に保存されます。" },
-      onedrive: { label: "ダウンロード",   btn: "OneDriveでひらく", note: "OneDriveのページが開きます。開いたページから、ダウンロードや、ブラウザで開くことができます。" },
+      onedrive: { label: "ダウンロード",   btn: "OneDriveへ", note: "OneDriveのページが開きます。開いたページから、ダウンロードや、ブラウザで開くことができます。" },
       pdf:      { label: "PDF",            btn: "PDFをひらく",      note: "PDFの共有ページが開きます。" },
       open:     { label: "ひらく",         btn: "ひらく",           note: "リンク先が開きます。" }
     };
@@ -608,14 +618,12 @@
           ${item.hitokoto ? `<p class="hito">${esc(item.hitokoto)}</p>` : ""}
           ${item.body ? `<p class="desc">${esc(item.body)}</p>` : ""}
           <div class="acts">
-            <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(act.btn)}<span class="arr" aria-hidden="true">→</span><span class="sr-only">：${esc(item.title)}（${esc(act.note)}新しいタブで開きます）</span></a>
-            <div class="subacts">
-              <div class="links">
-                ${/^https?:/.test(item.instagramUrl) ? `<a class="tlink" href="${esc(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">解説の投稿<span class="sr-only">（Instagram・新しいタブで開きます）</span></a>` : ""}
-                <button class="tlink" type="button" data-copy="${esc(item.id)}">${copied ? "コピーしました" : "リンクをコピー"}</button>
-              </div>
-              ${item.date ? `<span class="date">${esc(fmtDate(item.date))}${tt ? "・" + esc(tt) : ""}</span>` : ""}
+            <div class="row3">
+              <a class="sbtn main" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><span class="mk" aria-hidden="true">${ACT_MARK[item.action]}</span>${esc(act.btn)}<span class="sr-only">：${esc(item.title)}（${esc(act.note)}新しいタブで開きます）</span></a>
+              ${/^https?:/.test(item.instagramUrl) ? `<a class="sbtn ig" href="${esc(item.instagramUrl)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>解説動画<span class="sr-only">（Instagram・新しいタブで開きます）</span></a>` : ""}
+              <button class="sbtn cp${copied ? " done" : ""}" type="button" data-copy="${esc(item.id)}"><svg aria-hidden="true"><use href="#i-${copied ? "check" : "link"}"/></svg>${copied ? "コピー済み" : "リンクをコピー"}</button>
             </div>
+            ${item.date ? `<span class="date">${esc(fmtDate(item.date))} 公開${tt ? "・" + esc(tt) : ""}</span>` : ""}
           </div>
           <div class="fallback" id="fb-${esc(item.id)}" hidden>
             <label for="fbi-${esc(item.id)}">このリンクを長押ししてコピーしてください</label>
