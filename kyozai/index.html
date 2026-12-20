@@ -103,14 +103,21 @@
     #pick-sec { margin-top: 36px; }
     .picks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pick {
-      display: flex; flex-direction: column; gap: 4px; height: 100%; min-height: 138px; padding: 14px 14px 12px;
-      border-radius: 12px; background: var(--cbg); color: var(--ink); text-decoration: none;
+      display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px 12px 12px;
+      border-radius: 12px; background: var(--cbg); color: var(--ink);
     }
     .pick .num { font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--cfg); }
     .pick .k { font-size: 12px; font-weight: 700; color: var(--cfg); margin-top: 6px; }
     .pick .t { font-weight: 700; font-size: 15px; line-height: 1.45; }
-    .pick .go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 700; color: var(--cfg); }
-    .pick:hover { box-shadow: inset 0 0 0 2px var(--cfg); }
+    .pick .pbtns { margin-top: auto; padding-top: 10px; display: grid; gap: 6px; }
+    .pbtn {
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 4px 6px;
+      border-radius: 8px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.3; text-align: center;
+    }
+    .pbtn svg { width: 16px; height: 16px; flex: none; }
+    .pbtn.main { background: var(--cfg); }
+    .pbtn.ig { background: linear-gradient(45deg, #f9a03a 0%, #e1306c 50%, #833ab4 100%); }
+    .pbtn:hover { filter: brightness(.92); }
 
     /* 一覧 */
     .list { margin-top: 40px; }
@@ -261,7 +268,7 @@
       <main class="main-col">
         <section id="pick-sec" aria-labelledby="pick-h">
           <div class="block-title"><h2 id="pick-h">まずはここから</h2></div>
-          <p class="block-sub">Instagramの紹介投稿でよく保存された教材と、新しい教材です。</p>
+          <p class="block-sub">Instagramの紹介投稿でよく保存された教材と、新しい教材です。まずは解説動画で、使うところを見てみてください。</p>
           <ol class="picks" id="pick"></ol>
         </section>
 
@@ -634,15 +641,18 @@
 
     function pickHtml(item, n) {
       const act = ACTIONS[item.action];
+      const ig = /^https?:/.test(item.instagramUrl);
       return `
         <li>
-          <a class="pick" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" style="${catVars(item.category)}">
+          <div class="pick" style="${catVars(item.category)}">
             <span class="num" aria-hidden="true">${String(n).padStart(2, "0")}</span>
             <span class="k">${esc(item.category)}</span>
-            <span class="t">${esc(item.title)}</span>
-            <span class="go">${ACT_MARK[item.action]} ${esc(act.btn)}</span>
-            <span class="sr-only">（新しいタブで開きます）</span>
-          </a>
+            <h3 class="t">${esc(item.title)}</h3>
+            <div class="pbtns">
+              ${ig ? `<a class="pbtn ig" href="${esc(item.instagramUrl)}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-ig"/></svg>解説動画を見る<span class="sr-only">：${esc(item.title)}（Instagram・新しいタブで開きます）</span></a>` : ""}
+              <a class="pbtn main" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ACT_MARK[item.action]}</span>${esc(act.btn)}<span class="sr-only">：${esc(item.title)}（新しいタブで開きます）</span></a>
+            </div>
+          </div>
         </li>`;
     }
 
