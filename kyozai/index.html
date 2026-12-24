@@ -139,8 +139,11 @@
     .items { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
     .item {
       display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--cfg);
-      border-radius: 12px; padding: 14px 16px 12px;
+      border-radius: 12px; padding: 0 16px 12px; overflow: hidden;
     }
+    .cover { margin: 0 -16px 14px; aspect-ratio: 4 / 3; background: var(--cbg); display: grid; place-items: center; }
+    .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cover span { padding: 16px; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; color: var(--cfg); }
     .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; line-height: 1.7; }
     .tag.c { background: var(--cbg); color: var(--cfg); }
@@ -365,7 +368,28 @@
     // 2026-12-21：分析部の候補から、紹介投稿の保存が多かった3件（道徳所見フォーム4,010・所見一覧表1,400・行事予定表535）と、新しい教材の九九モン。
     //   総合所見作成支援ツール（543）は所見の教材が3つ並ぶのを避けて外した。順位は付けない
     // 2026-12-24：年末リール「保存数ベスト4」と同じ並びに変更（2026年の全リール。道徳所見4,010・観察記録1,426・所見一覧表1,400・所見貯金箱1,163）
-    const PICKUP_TITLES = ["道徳所見フォーム", "観察記録シート", "所見一覧表（スプシ版）", "所見貯金箱"];
+    const PICKUP_TITLES = ["道徳所見フォーム", "観察記録シート", "所見一覧表（スプシ版）", "所見貯金箱（シンプル）", "所見貯金箱"]; // 最後は改名前の名前（シートの反映待ちの間も消えないように）
+
+    // 2026-12-25：社長の指示で「所見貯金箱」→「所見貯金箱（シンプル）」、「総合所見作成支援ツール」→「所見貯金箱Ver.2」に改名
+
+    // 教材のカバー画像（covers/ フォルダ。インスタのカバーを横長4:3・800×600に切り出したもの）
+    // [URLかインスタ投稿URLに含まれる文字, ファイル名]。名前を変えても画像は外れない。ここに無い教材は、教材名を大きく出す
+    const COVERS = [
+      ["japan-map-lab", "japan-map-lab"],
+      ["kuku-monster", "kuku-monster"],
+      ["sekigaemaker", "sekigae-maker"],
+      ["DgFHYURTIOS", "shoken-chokin-v2"],
+      ["Ddn8HsXTe57", "sekigae-sheet"],
+      ["DcnkLwlE1Eo", "gakkyu-rec"],
+      ["DcLPfvyzX1z", "shukudai-check"],
+      ["DbAkdTqTWed", "gyoji-calendar"],
+      ["DYbxj5STWUK", "dotoku-form"],
+      ["DX6YYZGTO14", "jido-hyoka"],
+      ["DWdmoWMzk--", "shoken-ichiran"],
+      ["DNaPttuSGdK", "kanji-test"],
+      ["DZj6AOmJ-G1", "kansatsu-kiroku"],
+      ["DVDewqBk1GM", "shoken-chokin-simple"]
+    ];
 
     const PAGE_SIZE = 12;
     const KIND_FILTER_MIN = 21; // 教材がこの数以上で「開き方」の絞り込みを出す
@@ -428,7 +452,7 @@
       {
         "id": "item-4",
         "date": "2026-11-23",
-        "title": "総合所見作成支援ツール",
+        "title": "所見貯金箱Ver.2",
         "category": "所見・成績処理",
         "description": "フォームで日々の見取りを貯めておくと、学校の所見ルールを読み込ませたAIが、ルールに沿った所見の下書きを作ってくれる支援ツールです。",
         "url": "https://docs.google.com/spreadsheets/d/1zQh6RdawpTcn1U1RABYXBslxztKpEb8z535dZY4Vg6M/copy",
@@ -485,8 +509,8 @@
         "date": "2026-05-17",
         "title": "道徳所見フォーム",
         "category": "所見・成績処理",
-        "description": "ポチポチ選ぶだけで、道徳の所見の文章が出来上がるフォームです。学期末の所見づくりを短時間で終わらせるために作りました。",
-        "url": "https://docs.google.com/forms/d/14aoKy2G0Ad2SBx89aML9XqXUpAp4iK3uVThFONHHr7s/copy",
+        "description": "ポチポチ選ぶだけで、道徳の所見の文章が出来上がるフォームです。学期末の所見づくりを短時間で終わらせるために作りました。コピーするとシートとフォームが一緒に届きます。フォームで回答の受付をオンにして使ってください。",
+        "url": "https://docs.google.com/spreadsheets/d/16G2Qx4addGbLmFjEKZxnFPJzOef4zbY0Md5alzpNx_8/copy",
         "type": "Googleフォーム",
         "status": "公開",
         "instagramUrl": "https://www.instagram.com/reel/DYbxj5STWUK/"
@@ -534,6 +558,28 @@
         "type": "Excel",
         "status": "公開",
         "instagramUrl": "https://www.instagram.com/reel/DNaPttuSGdK/"
+      },
+      {
+        "id": "item-15",
+        "date": "2026-12-25",
+        "title": "観察記録シート",
+        "category": "授業・子ども向け",
+        "description": "写真を貼っていくと、植物の育つ様子が横に並んで見える観察記録のシートです。名前と日付を入れて、クラスで共有して使えます。",
+        "url": "https://docs.google.com/spreadsheets/d/1CW0-Y8rUvQ8ZIme768b4TuXlFxdRSIxrpNRttAolakE/copy",
+        "type": "スプレッドシート",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DZj6AOmJ-G1/"
+      },
+      {
+        "id": "item-16",
+        "date": "2026-12-25",
+        "title": "所見貯金箱（シンプル）",
+        "category": "所見・成績処理",
+        "description": "日々の見取りをフォームで貯めていく、シンプルな記録用の教材です。日常の様子をササっと記録できます。コピーするとシートとフォームが一緒に届きます。フォームで回答の受付をオンにして使ってください。",
+        "url": "https://docs.google.com/spreadsheets/d/1Y_W9NN25C4yFa6HYMnH-ASopvEaDOGALGsTC9SfRLvw/copy",
+        "type": "Googleフォーム",
+        "status": "公開",
+        "instagramUrl": "https://www.instagram.com/reel/DVDewqBk1GM/"
       }
     ];
 
@@ -603,6 +649,8 @@
       return list.map(m => {
         const item = { ...m, url: cleanUrl(m.url), instagramUrl: cleanUrl(m.instagramUrl) };
         item.action = actionOf(item);
+        const cv = COVERS.find(([k]) => item.url.includes(k) || item.instagramUrl.includes(k));
+        item.cover = cv ? `covers/${cv[1]}.jpg` : "";
         const d = (item.description || "").trim();
         const mm = d.match(/^(＼[^／]{1,40}／)\s*(.*)$/s);
         item.hitokoto = mm ? mm[1] : "";
@@ -639,6 +687,7 @@
       const act = ACTIONS[item.action], copied = state.copiedId === item.id, tt = typeText(item);
       return `
         <li class="item" style="${catVars(item.category)}">
+          <div class="cover" aria-hidden="true">${item.cover ? `<img src="${esc(item.cover)}" alt="" width="800" height="600" loading="lazy" decoding="async">` : `<span>${esc(item.title)}</span>`}</div>
           <div class="tags">
             <span class="tag c">${esc(item.category)}</span>
             <span class="tag a" title="${esc(act.note)}"><i aria-hidden="true">${ACT_MARK[item.action]}</i>${esc(act.label)}</span>
