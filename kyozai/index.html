@@ -375,6 +375,7 @@
     // 教材のカバー画像（covers/ フォルダ。インスタのカバーを横長4:3・800×600に切り出したもの）
     // [URLかインスタ投稿URLに含まれる文字, ファイル名]。名前を変えても画像は外れない。ここに無い教材は、教材名を大きく出す
     const COVERS = [
+      ["kanji-slice", "kanji-slice"],
       ["japan-map-lab", "japan-map-lab"],
       ["kuku-monster", "kuku-monster"],
       ["sekigaemaker", "sekigae-maker"],
@@ -416,6 +417,17 @@
     const READINGS = { "九九": "くく", "日本地図": "にほんちず", "地図": "ちず", "所見": "しょけん", "成績": "せいせき", "席替え": "せきがえ", "宿題": "しゅくだい", "漢字": "かんじ", "道徳": "どうとく", "行事": "ぎょうじ", "予定表": "よていひょう", "学級": "がっきゅう", "評価": "ひょうか", "授業": "じゅぎょう", "時短": "じたん" };
 
     const DEFAULT_MATERIALS = [
+      {
+        "id": "item-0",
+        "date": "2026-12-27",
+        "title": "漢字スライス",
+        "category": "授業・子ども向け",
+        "description": "スライムを切って、何の漢字か当てるゲームです。小学校で習う漢字1026字に対応。正解すると、読みや書き順、熟語、文例も見られます。",
+        "url": "https://ryo-pages.github.io/kanji-slice/",
+        "type": "Webアプリ",
+        "status": "公開",
+        "instagramUrl": ""
+      },
       {
         "id": "item-1",
         "date": "2026-12-15",
